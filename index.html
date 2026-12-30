@@ -52,7 +52,9 @@
   --gold:#FFC74D;         /* AppTheme.compareBoth */
   --teal:#4DB8D9;         /* AppTheme.compareTheirs */
   --deep:#1A3F45;         /* SplashBackground */
-  --clay:#E9CAB0;         /* device-print plate — desaturated coral */
+  /* device-print plate — the mango icon's own run of colour, coral into gold */
+  --sunset:linear-gradient(168deg,#FF6B4D 0%,#FF9A4D 52%,#FFC74D 100%);
+  --sunset-ink:#3B1D10;   /* captions on the plate — warm, dark enough for the gold end */
   --navy:#121724;         /* theatre band */
   --navy-2:#1F2438;
 
@@ -172,6 +174,16 @@ p+p{margin-top:1em}
 }
 .wordmark img{width:29px;height:29px;border-radius:7px}
 .masthead .btn{padding:11px 20px}
+.masthead-cta{display:flex;align-items:center;gap:10px}
+/* "What's new" pill — same capsule and two-line lockup as the store button,
+   but a coral wash instead of solid coral so Download stays the one loud
+   thing in the bar. */
+.btn-new{background:rgba(255,107,77,.11);border-color:rgba(255,107,77,.6);color:var(--coral)}
+.btn-new:hover{background:var(--coral);border-color:var(--coral);color:#fff;transform:translateY(-2px)}
+.btn-new svg{width:15px;height:15px}
+/* Phones have no room for the pill beside the store button: there the same
+   line runs as a strip under the bar instead. */
+.announce{display:none}
 
 /* ── Route spine & stop nodes ───────────────────────────────────────── */
 
@@ -225,28 +237,30 @@ p+p{margin-top:1em}
 .reveal.in{opacity:1;transform:none}
 .shot .reveal{opacity:1!important;transform:none!important}
 
-/* ── Polaroids — sharp corners, white frame, rotation ───────────────── */
+/* ── Prints — "mango sunset" frame, rotation ────────────────────────── */
 
 .polaroid{
-  background:#fff;padding:14px 14px 14px;border-radius:0;
+  background:var(--sunset);padding:14px 14px 14px;border-radius:0;
   box-shadow:var(--polaroid-shadow);display:block;width:100%;
   transition:transform .45s var(--ease);
 }
-/* The app screenshots ship with transparent backgrounds, so the print backs
-   them. Real photo prints keep the white border that makes them read as
-   photos; device renders get .device — warm clay, a desaturated cousin of
-   the coral accents. The plate has to agree with the cream in TEMPERATURE,
-   not just in value: splash green (#1A3F45) and theatre navy both read as
-   cold slabs dropped on a warm page, whatever their darkness. */
+/* Every picture on the page stands on the same ground: "mango sunset",
+   coral running into gold — the icon's colours and the App Store frames'.
+   Frames from a roam keep the print's sharp corners; app screens (which ship
+   with transparent backgrounds, so the plate backs them) get .device and a
+   soft corner. The ground has to agree with the cream in TEMPERATURE, not
+   just in value: splash green (#1A3F45) and theatre navy both read as cold
+   slabs dropped on a warm page, whatever their darkness. (A flat clay plate
+   and a white print frame sat here first: one read as a sticking plaster,
+   the other went grey on the dark bands.) */
 .polaroid img{width:100%;height:auto;border-radius:0;background:transparent}
-.polaroid.device{background:var(--clay);border-radius:14px}
-.polaroid.device .cap{color:var(--ink)}
+.polaroid.device{border-radius:14px}
 .polaroid video{width:100%;height:auto;border-radius:0;background:#0c0c10}
 /* two prints laid side by side */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}
 .pair .polaroid{padding:9px 9px 9px}
 .polaroid .cap{
-  font-family:var(--font-hand);font-size:22px;color:var(--ink-2);
+  font-family:var(--font-hand);font-size:22px;color:var(--sunset-ink);
   text-align:center;padding:10px 4px 2px;line-height:1.1
 }
 .tilt-l{transform:rotate(-2.1deg)}
@@ -369,9 +383,41 @@ p+p{margin-top:1em}
 .chip .tx span{display:block;font-size:12.5px;color:rgba(255,255,255,.5);margin-top:1px}
 .theme-more{margin-top:22px;font-size:13.5px;color:rgba(255,255,255,.42);line-height:1.6}
 
-/* ── Tutorial strip ─────────────────────────────────────────────────── */
+/* ── How-tos — the gesture clips, down by Support ───────────────────── */
 
-.tut-wrap{display:grid;grid-template-columns:minmax(0,248px) minmax(0,1fr);gap:clamp(28px,4vw,54px);align-items:center;margin-top:44px}
+/* Phone on the left through all four rows; heading and buttons sit in the
+   middle two, so the empty 1fr rows above and below centre them on it. On
+   one column the heading leads, then the phone, then the buttons. */
+.howto{
+  display:grid;grid-template-columns:minmax(0,264px) minmax(0,1fr);
+  grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,4vw,54px)
+}
+.howto-plate{grid-column:1;grid-row:1/-1;align-self:center}
+.howto-head{grid-column:2;grid-row:2}
+.howto-ctrl{grid-column:2;grid-row:3;margin-top:30px}
+.more{margin-top:22px}
+.more a{
+  font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.03em;
+  color:var(--coral);text-decoration:none;border-bottom:1.5px solid rgba(255,107,77,.35);padding-bottom:2px
+}
+.more a:hover{border-bottom-color:var(--coral)}
+/* The gesture clips are recorded inside a phone frame on black. The player
+   box is cut to the phone's own outline — measured in the 720×1560 frame:
+   578×1210 at (71,175), 96px corners — and the clip is laid oversize behind
+   it, so the phone stands on the plate and the black never shows. That hides
+   the native control bar too (it lives in the black under the phone), so
+   these clips are tap-to-pause instead. */
+.tut-plate{padding:26px 28px 24px}
+.player.phone{
+  aspect-ratio:578/1210;border-radius:16.6%/7.93%;
+  isolation:isolate;transform:translateZ(0);   /* Safari: round the video too */
+  box-shadow:0 22px 30px -14px rgba(74,24,0,.55);
+}
+.player.phone img.poster,.player.phone video{
+  inset:auto;left:-12.284%;top:-14.463%;width:124.567%;height:128.926%;
+  max-width:none;object-fit:fill   /* max-width: the global img cap would squash it */
+}
+.player.phone video{cursor:pointer}
 .tut-strip{display:flex;flex-wrap:wrap;gap:9px}
 .tut-btn{
   padding:10px 17px;border-radius:999px;cursor:pointer;
@@ -395,6 +441,16 @@ p+p{margin-top:1em}
 .bullets li{list-style:none;display:grid;grid-template-columns:20px 1fr;gap:13px;font-size:15px;color:var(--ink-2)}
 .bullets svg{width:20px;height:20px;flex:none;margin-top:2px;stroke:var(--coral);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .bullets b{color:var(--ink);font-weight:700}
+
+/* ── Bigger screens — landscape device prints ───────────────────────── */
+
+/* The Duo renders are flat and shadowless (the phone renders carry their own
+   long shadow), so the plate gives them one. */
+.duo.wide{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.duo-media.land{max-width:none;width:100%;justify-self:stretch}
+.land-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:clamp(40px,5vw,68px)}
+.polaroid.land{padding:12px 12px 10px}
+.polaroid.land img{filter:drop-shadow(0 14px 16px rgba(74,24,0,.34))}
 
 /* ── Stats ──────────────────────────────────────────────────────────── */
 
@@ -450,10 +506,18 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
 /* ── Responsive ─────────────────────────────────────────────────────── */
 
 @media(max-width:1000px){
-  .hero-grid,.anatomy,.duo,.themes,.tut-wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.anatomy,.duo,.themes{grid-template-columns:minmax(0,1fr)}
   .duo.flip .duo-media{order:0}
   .duo-media,.anatomy-fig,.hero-stack .polaroid{max-width:330px;margin-inline:auto}
   .duo-media.pair{max-width:430px}
+  .duo.wide{grid-template-columns:minmax(0,1fr)}
+  .duo-media.land{max-width:560px;justify-self:center}
+  .howto{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .howto-plate,.howto-head,.howto-ctrl{grid-column:1;grid-row:auto}
+  .howto-head{order:1}
+  .howto-plate{order:2;margin-top:34px}
+  .howto-ctrl{order:3}
+  .howto-plate figure{max-width:300px;margin-inline:auto}
   .themes{gap:36px}
   .themes .player{max-width:300px;margin:0 auto}
 }
@@ -476,9 +540,18 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
   /* masthead has no room for the two-line store label */
   .masthead .btn .sub{display:none}
   .masthead .btn{padding:10px 17px}
+  .masthead .btn-new{display:none}
+  .announce{
+    display:flex;justify-content:center;align-items:center;gap:8px;
+    padding:9px 16px;background:var(--coral);color:#fff;text-decoration:none;
+    font-family:var(--font-display);font-size:11.5px;font-weight:700;
+    letter-spacing:.09em;text-transform:uppercase;position:relative;z-index:5
+  }
+  .announce svg{width:12px;height:12px;fill:currentColor;flex:none}
   .wordmark{font-size:15px;gap:9px}
   .wordmark img{width:25px;height:25px}
   .plain div{padding-right:0}
+  .land-row{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:34px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -498,12 +571,19 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
 <header class="masthead">
   <div class="masthead-inner">
     <a href="#top" class="wordmark"><img src="assets/brand/icon.png" alt="" width="29" height="29"> Roamango</a>
-    <a href="https://apps.apple.com/app/roamango-your-trips-filmed/id6788371735" class="btn btn-primary" target="_blank" rel="noopener">
-      <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-      <span><span class="sub">Download on the</span><span class="main">App Store</span></span>
-    </a>
+    <div class="masthead-cta">
+      <a href="#devices" class="btn btn-new">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7-2.7 7.8-2.7-7.8L1.5 12l7.8-2.7z"/></svg>
+        <span><span class="sub">Now optimised for</span><span class="main">iPad &amp; iPhone Duo</span></span>
+      </a>
+      <a href="https://apps.apple.com/app/roamango-your-trips-filmed/id6788371735" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><span class="sub">Download on the</span><span class="main">App Store</span></span>
+      </a>
+    </div>
   </div>
 </header>
+<a class="announce" href="#devices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7-2.7 7.8-2.7-7.8L1.5 12l7.8-2.7z"/></svg> Now optimised for iPad &amp; iPhone Duo</a>
 
 <main id="main">
 <div class="stops" id="top">
@@ -530,6 +610,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
           <span>Full HD 1080p</span>
           <span>9:16 or 16:9</span>
           <span>music cleared for sharing</span>
+          <span>iPhone &amp; iPad</span>
           <span>iOS 17+</span>
         </div>
       </div>
@@ -618,7 +699,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
   <section class="theatre" id="styles">
     <div class="stop-head"><div class="node"></div><span class="stop-num">03</span></div>
     <div class="theatre-inner reveal">
-      <div class="label">Fifteen map themes</div>
+      <div class="label">Twenty map themes</div>
       <h2>One trip. Completely <br>different films.</h2>
       <p class="lead">The map is the canvas, so swapping the theme changes everything — palette, mood, the century it looks like it came from. Same South East Asia trip, three ways.</p>
 
@@ -636,7 +717,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
             <span class="sw" style="background:linear-gradient(140deg,#4169C9,#FFFFFF)"></span>
             <span class="tx"><b>Blueprint</b><span>Architectural, cobalt and white</span></span>
           </button>
-          <p class="theme-more">Plus Topographic, Satellite, Neon Globe, Grand Tour Atlas, Risograph Travel Atlas, Desert Mirage, Mango Afterglow and more — with four route-line styles and your own line colour on top.</p>
+          <p class="theme-more">Plus Topographic, Satellite, Neon Globe, Grand Tour Atlas, Risograph Travel Atlas, Mango Afterglow, Blue Hour, Night Ferry and more — with four route-line styles and your own line colour on top.</p>
         </div>
 
         <div>
@@ -674,33 +755,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Drop your own video clips in beside the photos</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Quick Roam</b> to preview, <b>HD Roam</b> for the final cut</span></li>
         </ul>
-      </div>
-    </div>
-
-    <div class="tut-wrap reveal">
-      <div>
-        <figure class="polaroid tilt-l"><div class="player r916" id="tutPlayer" data-src="https://media.roamango.co/add-stop.mp4">
-          <img class="poster" src="assets/posters/tut-add-stop.jpg" alt="" width="720" height="1560" loading="lazy" decoding="async">
-          <button class="play-cap" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Play
-          </button>
-        </div></figure>
-      </div>
-      <div>
-        <div class="label">Every gesture</div>
-        <div class="tut-strip" role="group" aria-label="Tutorial">
-          <button class="tut-btn" type="button" aria-pressed="true"  data-src="https://media.roamango.co/add-stop.mp4"        data-poster="assets/posters/tut-add-stop.jpg"        data-title="Add a stop"       data-cap="Search, or just tap the map to drop a new place into your route.">Add a stop</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/merge-trips.mp4"     data-poster="assets/posters/tut-merge-trips.jpg"     data-title="Merge trips"      data-cap="Fold two journeys the app split apart back into one adventure.">Merge trips</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/merge-stops.mp4"     data-poster="assets/posters/tut-merge-stops.jpg"     data-title="Merge stops"      data-cap="Pull nearby stops together for a tighter, cleaner path.">Merge stops</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/curate-photos.mp4"   data-poster="assets/posters/tut-curate-photos.jpg"   data-title="Curate photos"    data-cap="Overrule the auto-pick and choose exactly which shots bloom.">Curate photos</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/customise-trip.mp4"  data-poster="assets/posters/tut-customise-trip.jpg"  data-title="Customise a trip" data-cap="Map theme, line style, photo look, soundtrack — all per trip.">Customise</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/add-narration.mp4"   data-poster="assets/posters/tut-add-narration.jpg"   data-title="Add narration"    data-cap="Talk over the roam while it plays. The music ducks by itself.">Narrate</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/add-video.mp4"       data-poster="assets/posters/tut-add-video.jpg"       data-title="Add a video"      data-cap="Drop your own clips into a stop alongside the photos.">Add video</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/delete-stop.mp4"     data-poster="assets/posters/tut-delete-stop.jpg"     data-title="Delete a stop"    data-cap="Trim the detour that doesn't belong in the story.">Delete a stop</button>
-          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/stop-live-video.mp4" data-poster="assets/posters/tut-stop-live-video.jpg" data-title="Live Photos"      data-cap="Choose whether Live Photos play as motion inside the roam.">Live Photos</button>
-        </div>
-        <p class="tut-cap" id="tutCap" aria-live="polite"><b>Add a stop</b>Search, or just tap the map to drop a new place into your route.</p>
+        <p class="more"><a href="#howto">Watch the nine quick how-tos <span aria-hidden="true">↓</span></a></p>
       </div>
     </div>
   </section>
@@ -759,7 +814,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
     <div class="duo">
       <div class="duo-media reveal">
         <figure class="polaroid device tilt-l">
-          <img src="assets/screens/custom-night-out.png" alt="The Build Your Own sheet: start from your photos, pick a detail level, and Roamango maps out the stops." width="1290" height="2796" loading="lazy" decoding="async">
+          <img src="assets/screens/custom-night-out.png" alt="The Custom roam sheet: start from your photos, pick a detail level, and Roamango maps out the stops." width="1290" height="2796" loading="lazy" decoding="async">
           <figcaption class="cap">any night, any dates</figcaption>
         </figure>
       </div>
@@ -862,9 +917,45 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
     </div>
   </section>
 
-  <!-- ═══════════════ STOP 10 — PRIVACY, understated ═══════════════ -->
-  <section class="stop" id="privacy">
+  <!-- ═══════════════ STOP 10 — BIGGER SCREENS ═══════════════ -->
+  <section class="stop" id="devices">
     <div class="stop-head"><div class="node"></div><span class="stop-num">10</span></div>
+
+    <div class="duo wide">
+      <div class="reveal">
+        <div class="label">New · bigger screens</div>
+        <h2>Optimised for iPad and iPhone Duo.</h2>
+        <p class="lead">Roamango now uses every inch it's given. Open an iPhone Duo or pick up an iPad and the globe fills the screen, the trip editor spreads out like a map on a table, and the finished roam plays at a size that does it justice. Fold the Duo shut and it's the same app, back in your pocket.</p>
+        <ul class="bullets">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Portrait or landscape</b> — it turns with you on iPad and the open Duo</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Trips and settings slide in <b>beside the map</b></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Widescreen roams get a screen their own shape</span></li>
+        </ul>
+        <p class="hero-note" style="margin-top:28px"><span class="note"><span class="arrow">↘</span> same camera roll. more room.</span></p>
+      </div>
+      <div class="duo-media land reveal">
+        <figure class="polaroid device land tilt-r">
+          <img src="assets/screens/duo-globe.webp" alt="The Roamango globe on an open iPhone Duo held sideways: trip pins across Europe and Asia, the years along the bottom and the Stats, Trips, Roams and Custom tabs down the side." width="1400" height="1032" loading="lazy" decoding="async">
+          <figcaption class="cap">the whole world, unfolded</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="land-row reveal">
+      <figure class="polaroid device land tilt-l">
+        <img src="assets/screens/duo-editor.webp" alt="The trip editor on the iPhone Duo: a Beaune to Troyes route across a map of France, nearby stops gathered into one pin, and the Quick Roam and HD Roam buttons along the bottom." width="1400" height="1032" loading="lazy" decoding="async">
+        <figcaption class="cap">room to rearrange</figcaption>
+      </figure>
+      <figure class="polaroid device land tilt-r">
+        <img src="assets/screens/duo-film.webp" alt="A finished roam playing on the iPhone Duo: two photo prints from Talloires over the map, with Music, Narrate, Save and Share underneath." width="1400" height="1032" loading="lazy" decoding="async">
+        <figcaption class="cap">and the film, full size</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STOP 11 — PRIVACY, understated ═══════════════ -->
+  <section class="stop" id="privacy">
+    <div class="stop-head"><div class="node"></div><span class="stop-num">11</span></div>
     <div class="duo">
       <div class="reveal">
         <div class="label">The boring part</div>
@@ -887,9 +978,45 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
     </div>
   </section>
 
-  <!-- ═══════════════ STOP 11 — SUPPORT ═══════════════ -->
+  <!-- ═══════════════ STOP 12 — HOW-TOS ═══════════════ -->
+  <section class="stop" id="howto">
+    <div class="stop-head"><div class="node"></div><span class="stop-num">12</span></div>
+
+    <div class="howto reveal">
+      <div class="howto-plate">
+        <figure class="polaroid device tut-plate tilt-l"><div class="player phone" id="tutPlayer" data-src="https://media.roamango.co/add-stop.mp4">
+          <img class="poster" src="assets/posters/tut-add-stop.jpg" alt="" width="720" height="1560" loading="lazy" decoding="async">
+          <button class="play-cap" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Play
+          </button>
+        </div></figure>
+      </div>
+      <div class="howto-head">
+        <div class="label">Quick how-tos</div>
+        <h2>Every gesture, in a few seconds.</h2>
+        <p class="lead">Nine short clips, one for each thing you can do to a trip. Pick one and it plays on a loop — tap the phone to pause.</p>
+      </div>
+      <div class="howto-ctrl">
+        <div class="tut-strip" role="group" aria-label="Tutorial">
+          <button class="tut-btn" type="button" aria-pressed="true"  data-src="https://media.roamango.co/add-stop.mp4"        data-poster="assets/posters/tut-add-stop.jpg"        data-title="Add a stop"       data-cap="Search, or just tap the map to drop a new place into your route.">Add a stop</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/merge-trips.mp4"     data-poster="assets/posters/tut-merge-trips.jpg"     data-title="Merge trips"      data-cap="Fold two journeys the app split apart back into one adventure.">Merge trips</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/merge-stops.mp4"     data-poster="assets/posters/tut-merge-stops.jpg"     data-title="Merge stops"      data-cap="Pull nearby stops together for a tighter, cleaner path.">Merge stops</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/curate-photos.mp4"   data-poster="assets/posters/tut-curate-photos.jpg"   data-title="Curate photos"    data-cap="Overrule the auto-pick and choose exactly which shots bloom.">Curate photos</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/customise-trip.mp4"  data-poster="assets/posters/tut-customise-trip.jpg"  data-title="Customise a trip" data-cap="Map theme, line style, photo look, soundtrack — all per trip.">Customise</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/add-narration.mp4"   data-poster="assets/posters/tut-add-narration.jpg"   data-title="Add narration"    data-cap="Talk over the roam while it plays. The music ducks by itself.">Narrate</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/add-video.mp4"       data-poster="assets/posters/tut-add-video.jpg"       data-title="Add a video"      data-cap="Drop your own clips into a stop alongside the photos.">Add video</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/delete-stop.mp4"     data-poster="assets/posters/tut-delete-stop.jpg"     data-title="Delete a stop"    data-cap="Trim the detour that doesn't belong in the story.">Delete a stop</button>
+          <button class="tut-btn" type="button" aria-pressed="false" data-src="https://media.roamango.co/stop-live-video.mp4" data-poster="assets/posters/tut-stop-live-video.jpg" data-title="Live Photos"      data-cap="Choose whether Live Photos play as motion inside the roam.">Live Photos</button>
+        </div>
+        <p class="tut-cap" id="tutCap" aria-live="polite"><b>Add a stop</b>Search, or just tap the map to drop a new place into your route.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STOP 13 — SUPPORT ═══════════════ -->
   <section class="stop" id="support">
-    <div class="stop-head"><div class="node"></div><span class="stop-num">11</span></div>
+    <div class="stop-head"><div class="node"></div><span class="stop-num">13</span></div>
     <div class="reveal">
       <div class="label">Support</div>
       <h2>Stuck? Talk to a human.</h2>
@@ -925,6 +1052,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
     <nav class="foot-links" aria-label="Footer">
       <a href="#anatomy">What a roam is</a>
       <a href="#styles">Themes</a>
+      <a href="#howto">How-tos</a>
       <a href="#support">Support</a>
       <a href="press.html">Press</a>
       <a href="https://chaoskampf.co/roamango-privacy.html" target="_blank" rel="noopener">Privacy</a>
@@ -995,10 +1123,25 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
     var v = document.createElement('video');
     v.src = src;
     v.playsInline = true; v.setAttribute('playsinline','');
-    v.controls = true;
+    var bare = player.classList.contains('phone');   /* no room for a control bar */
+    v.controls = !bare;
     v.loop = true;
     v.preload = 'auto';
     player.appendChild(v);
+    if(bare){
+      var toggle = function(){ if(v.paused){ v.play(); } else { v.pause(); } };
+      v.tabIndex = 0;
+      v.setAttribute('role','button');
+      v.setAttribute('aria-label','Pause or play this clip');
+      v.addEventListener('click', toggle);
+      v.addEventListener('keydown', function(e){
+        if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); }
+      });
+      /* paused → the Play pill comes back; a clip that has been swapped out
+         must not touch the player it used to live in */
+      v.addEventListener('pause', function(){ if(v.parentNode === player) player.classList.remove('live'); });
+      v.addEventListener('play',  function(){ if(v.parentNode === player) player.classList.add('live'); });
+    }
     if(autoplay){
       player.classList.add('live');
       var p = v.play();
@@ -1015,6 +1158,9 @@ footer{background:var(--paper-2);border-top:1px solid var(--paper-3);padding:44p
     var btn = player.querySelector('.play-cap');
     if(!btn) return;
     btn.addEventListener('click', function(){
+      /* a paused gesture clip picks up where it stopped */
+      var held = player.classList.contains('phone') && player.querySelector('video');
+      if(held){ held.play(); return; }
       mount(player, (hevcOK && player.dataset.hevc) || player.dataset.src, true);
     });
   });
